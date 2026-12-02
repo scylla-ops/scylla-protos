@@ -67,6 +67,11 @@ message Job {
   // The labels that the agent of the job must have, each of them: the labels of its pipeline at
   // the creation of the job. A new run keeps them. Empty: any agent of the project.
   repeated string agent_labels = 24;
+  // Why the server cancelled the job, as a stable code: QUEUE_FULL (the pipeline had more jobs
+  // that wait for an agent than the pending_jobs_limit of the instance, so the server dropped the
+  // oldest one). Empty for another job, and for a job that a person cancelled. The server deletes
+  // a dropped job 24 hours after its end.
+  string cancel_reason = 25;
 }
 
 // An online agent that cannot run a pending job.
@@ -129,8 +134,9 @@ enum JobStatus {
   // A node failed, the dispatch failed, or the pipeline file has errors: then the job fails at
   // its creation, with no node. The error tells why.
   JOB_STATUS_FAILED = 4;
-  // A person cancelled or rejected the job, or a new commit of its pull request replaced a job
-  // from a fork that waited for an approval.
+  // A person cancelled or rejected the job, a new commit of its pull request replaced a job
+  // from a fork that waited for an approval, or the queue of its pipeline was full: then
+  // cancel_reason tells it.
   JOB_STATUS_CANCELLED = 5;
   // The agent of the running job went away.
   JOB_STATUS_ORPHANED = 6;

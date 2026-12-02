@@ -21,6 +21,11 @@ message InstanceSettings {
   // The number of workspaces that one user can create. The personal workspace of a user does not
   // count, and an instance admin has no limit.
   uint32 workspace_limit = 3;
+  // The number of jobs of one pipeline that wait for an agent. At a new job past this number, the
+  // server cancels the oldest waiting job of the pipeline with the cancel reason QUEUE_FULL. A job
+  // that an agent took or that waits for an approval does not count. 0: no limit. The default is
+  // 30.
+  uint32 pending_jobs_limit = 4;
 }
 
 // The input of GetInstanceSettings.
@@ -39,6 +44,10 @@ message UpdateInstanceSettingsRequest {
   // The number of workspaces that one user can create. A value above 2147483647 gives
   // INVALID_ARGUMENT. A lower value removes no workspace.
   optional uint32 workspace_limit = 2;
+  // The number of jobs of one pipeline that wait for an agent, 0 for no limit. A value above
+  // 2147483647 gives INVALID_ARGUMENT. A lower value cancels the oldest waiting jobs of each
+  // pipeline past it in the next minute.
+  optional uint32 pending_jobs_limit = 3;
 }
 
 // The output of UpdateInstanceSettings.

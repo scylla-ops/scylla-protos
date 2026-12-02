@@ -71,6 +71,8 @@ message RecentJob {
   google.protobuf.Timestamp started_at = 5;
   // The end. Not set before the end.
   google.protobuf.Timestamp finished_at = 6;
+  // Why the server cancelled the job, as in Job.cancel_reason: QUEUE_FULL. Empty for another job.
+  string cancel_reason = 7;
 }
 
 // The next fire of a cron trigger of a pipeline.

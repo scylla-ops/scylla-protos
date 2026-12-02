@@ -46,7 +46,7 @@ message Trigger {
   // The result of the last fire: FIRE_STATUS_OK, FIRE_STATUS_ERROR or FIRE_STATUS_SKIPPED. A
   // missed time does not change it.
   FireStatus last_status = 13;
-  // The reason of a last fire that failed or that the conditions of a webhook skipped.
+  // The reason of a last fire that failed or that was skipped.
   string last_error = 14;
   // The creation time.
   google.protobuf.Timestamp created_at = 15;
@@ -181,8 +181,10 @@ enum FireStatus {
   // The server was down at the cron time, so the time did not fire ("time missed"). Only a
   // TriggerFire has this status.
   FIRE_STATUS_MISSED = 3;
-  // A delivery of a webhook did not match its conditions, so the fire made no job ("skipped").
-  // The error tells which condition did not match. It is not a failure.
+  // The fire made no job ("skipped"), and the error tells why: a delivery of a webhook did not
+  // match its conditions (the condition that did not match), or a schedule fired while a job of
+  // the trigger still waited for an agent ("A run of this trigger still waits for an agent"). It
+  // is not a failure.
   FIRE_STATUS_SKIPPED = 4;
 }
 

@@ -7,6 +7,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). An 
 
 ## [Unreleased]
 
+### Changed
+
+- `FIRE_STATUS_SKIPPED` now also tells a cron fire that made no job because a job of its trigger
+  still waits for an agent, and `TriggerFireFigures.skipped` counts these fires. The activity kind
+  `pipeline.queue_full` tells a full queue.
+
 ## [0.7.4] - 2026-11-30
 
 No change to the API. This version keeps the tags of the six Scylla repositories aligned: the
