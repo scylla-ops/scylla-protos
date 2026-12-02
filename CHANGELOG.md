@@ -7,6 +7,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). An 
 
 ## [Unreleased]
 
+## [0.7.5] - 2026-12-02
+
+### Added
+
+- `Job.cancel_reason` and `RecentJob.cancel_reason` (`scylla.pipelines.v1`): the reason of a
+  cancelled job. `QUEUE_FULL` is a waiting job that the server dropped because its pipeline had too
+  many jobs that wait for an agent.
+- `InstanceSettings.pending_jobs_limit` and `UpdateInstanceSettingsRequest.pending_jobs_limit`
+  (`scylla.platform.v1`): the number of jobs of one pipeline that can wait for an agent. 0 means no
+  limit.
+
 ### Changed
 
 - `FIRE_STATUS_SKIPPED` now also tells a cron fire that made no job because a job of its trigger
@@ -202,7 +213,8 @@ The API of the new backend. It replaces the API of the 0.6 server, with no compa
 - **Breaking:** the API of the new backend replaces the API of the 0.6 server. It keeps no
   compatibility, so the check of breaking changes is removed from the repository.
 
-[Unreleased]: https://github.com/scylla-ops/scylla-protos/compare/v0.7.4...HEAD
+[Unreleased]: https://github.com/scylla-ops/scylla-protos/compare/v0.7.5...HEAD
+[0.7.5]: https://github.com/scylla-ops/scylla-protos/compare/v0.7.4...v0.7.5
 [0.7.4]: https://github.com/scylla-ops/scylla-protos/compare/v0.7.3...v0.7.4
 [0.7.3]: https://github.com/scylla-ops/scylla-protos/compare/v0.7.2...v0.7.3
 [0.7.2]: https://github.com/scylla-ops/scylla-protos/compare/v0.7.1...v0.7.2
