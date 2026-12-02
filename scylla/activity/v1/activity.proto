@@ -13,6 +13,8 @@ message Activity {
   // The kind, as <subject>.<action>. The list of the kinds is open: a client that does not know a
   // kind shows a generic line. The kinds of the core, with their parameters:
   // job.ended (status, pipeline, origin);
+  // pipeline.queue_full (pipeline, limit): the server dropped the oldest jobs of a pipeline that
+  // waited for an agent, at most one row each hour for one pipeline;
   // trigger.created, trigger.updated, trigger.deleted, trigger.enabled, trigger.disabled,
   // trigger.fire_failed and trigger.time_missed (name, pipeline, trigger_kind, schedule for a cron
   // trigger, error for trigger.fire_failed, and count and last_due_at in Unix seconds for
@@ -36,7 +38,8 @@ message Activity {
   scylla.common.v1.Id project_id = 6;
   // The name of the project now. Empty for a change of the workspace.
   string project_name = 7;
-  // The kind of the object of the change: job, trigger, secret, user, vcs_connection or app.
+  // The kind of the object of the change: job, pipeline, trigger, secret, user, vcs_connection or
+  // app.
   // Empty if the change has no object. A role of an App has the object app.
   string subject_kind = 8;
   // The object of the change. It can be deleted after the change.
