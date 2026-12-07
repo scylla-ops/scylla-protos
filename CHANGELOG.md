@@ -7,6 +7,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). An 
 
 ## [Unreleased]
 
+## [0.7.7] - 2026-12-07
+
+No change to the API. This version keeps the tags of the six Scylla repositories aligned: the
+server and the web apps of 0.7.7 use the API of 0.7.6.
+
+### Added
+
+- The license of the code: the Functional Source License 1.1, ALv2 Future License (`LICENSE`).
+  Each version becomes Apache-2.0 two years after its release.
+
 ## [0.7.6] - 2026-12-02
 
 No change to the API. This version keeps the tags of the six Scylla repositories aligned: the
@@ -218,7 +228,8 @@ The API of the new backend. It replaces the API of the 0.6 server, with no compa
 - **Breaking:** the API of the new backend replaces the API of the 0.6 server. It keeps no
   compatibility, so the check of breaking changes is removed from the repository.
 
-[Unreleased]: https://github.com/scylla-ops/scylla-protos/compare/v0.7.6...HEAD
+[Unreleased]: https://github.com/scylla-ops/scylla-protos/compare/v0.7.7...HEAD
+[0.7.7]: https://github.com/scylla-ops/scylla-protos/compare/v0.7.6...v0.7.7
 [0.7.6]: https://github.com/scylla-ops/scylla-protos/compare/v0.7.5...v0.7.6
 [0.7.5]: https://github.com/scylla-ops/scylla-protos/compare/v0.7.4...v0.7.5
 [0.7.4]: https://github.com/scylla-ops/scylla-protos/compare/v0.7.3...v0.7.4
