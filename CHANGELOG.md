@@ -7,6 +7,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). An 
 
 ## [Unreleased]
 
+### Added
+
+- `Host.program`, `Host.program_version` and `Host.suggested_labels` (`scylla.apps.v1`): the
+  program of an agent, its version and the labels that it suggests to the admins. An agent of an
+  older version sends nothing. The program is a claim for display only. A suggested label never
+  places a job: an admin gives it with `SetAppLabels`. `Host.version` stays the version of the
+  library that speaks the protocol.
+
 ## [0.7.7] - 2026-12-07
 
 No change to the API. This version keeps the tags of the six Scylla repositories aligned: the
