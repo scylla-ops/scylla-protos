@@ -112,6 +112,16 @@ message Host {
   string build = 11;
   // The start of the process of the agent. Not set by an agent of an older version.
   google.protobuf.Timestamp started_at = 12;
+  // The name of the program of the agent, for example scylla-runner or acme-k8s-runner. Empty
+  // for an agent of an older version. It is a claim for display only: it gives no right and never
+  // places a job. The version field stays the version of the library that speaks the protocol.
+  string program = 13;
+  // The version of the program of the agent. Empty for an agent of an older version.
+  string program_version = 14;
+  // The labels that the program of the agent suggests to the admins, at most 16. Empty for an
+  // agent of an older version. A suggested label never places a job: an admin gives it to the App
+  // with AppService.SetAppLabels.
+  repeated string suggested_labels = 15;
 }
 
 // A sample of the use of the machine of an agent.
