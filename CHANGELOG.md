@@ -7,6 +7,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). An 
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-22
+
+The hello of a runner can tell its program, the version of the program and the labels that it
+suggests. The change only adds fields: a client of 0.7.7 keeps working.
+
 ### Added
 
 - `Host.program`, `Host.program_version` and `Host.suggested_labels` (`scylla.apps.v1`): the
@@ -236,7 +241,8 @@ The API of the new backend. It replaces the API of the 0.6 server, with no compa
 - **Breaking:** the API of the new backend replaces the API of the 0.6 server. It keeps no
   compatibility, so the check of breaking changes is removed from the repository.
 
-[Unreleased]: https://github.com/scylla-ops/scylla-protos/compare/v0.7.7...HEAD
+[Unreleased]: https://github.com/scylla-ops/scylla-protos/compare/v0.8.0...HEAD
+[0.8.0]: https://github.com/scylla-ops/scylla-protos/compare/v0.7.7...v0.8.0
 [0.7.7]: https://github.com/scylla-ops/scylla-protos/compare/v0.7.6...v0.7.7
 [0.7.6]: https://github.com/scylla-ops/scylla-protos/compare/v0.7.5...v0.7.6
 [0.7.5]: https://github.com/scylla-ops/scylla-protos/compare/v0.7.4...v0.7.5
