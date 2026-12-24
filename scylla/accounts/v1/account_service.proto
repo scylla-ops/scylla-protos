@@ -58,6 +58,9 @@ message SignUpRequest {
   // The version of the terms of service that the person accepted on the form
   // (LegalService.GetLegalInfo gives it). Not set: the person accepted no terms.
   optional string accepted_terms_version = 5;
+  // The name of the link of the public site that brought the person: 1 to 64 characters of a-z, 0-9
+  // and "-". The server ignores another value, and the sign-up continues. Not set: not known.
+  optional string sign_up_source = 6;
 }
 
 // The output of SignUp. It is the same for a new email and for a known email.

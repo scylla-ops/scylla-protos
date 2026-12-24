@@ -7,6 +7,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). An 
 
 ## [Unreleased]
 
+### Added
+
+- `SignUpRequest.sign_up_source` (`scylla.accounts.v1`): the name of the link of the public site
+  that brought the person. The field is optional, and the server ignores a value that is not
+  correct: the sign-up continues.
+
 ## [0.8.2] - 2026-12-23
 
 No change to the API. This version keeps the tags of the six Scylla repositories aligned: the
