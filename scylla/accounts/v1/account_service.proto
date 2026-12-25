@@ -73,7 +73,11 @@ message VerifyEmailRequest {
 }
 
 // The output of VerifyEmail.
-message VerifyEmailResponse {}
+message VerifyEmailResponse {
+  // The email address that the link went to. A web app fills its sign-in form with it. A server of
+  // an older version leaves it empty. A link that is not valid gives an error, thus no address.
+  string email = 1;
+}
 
 // The input of ResendVerificationEmail.
 message ResendVerificationEmailRequest {
@@ -120,7 +124,11 @@ message ResetPasswordRequest {
 }
 
 // The output of ResetPassword.
-message ResetPasswordResponse {}
+message ResetPasswordResponse {
+  // The email address that the link went to. A web app fills its sign-in form with it. A server of
+  // an older version leaves it empty. A link that is not valid gives an error, thus no address.
+  string email = 1;
+}
 
 // The input of ListSignInMethods.
 message ListSignInMethodsRequest {}
