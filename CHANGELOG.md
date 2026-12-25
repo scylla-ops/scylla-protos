@@ -7,6 +7,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). An 
 
 ## [Unreleased]
 
+## [0.8.5] - 2026-12-25
+
+The answers of `VerifyEmail` and `ResetPassword` give the email address that the link went to. The
+new fields are optional: a client and a server of 0.8.4 and 0.8.5 work together.
+
 ### Added
 
 - `VerifyEmailResponse.email` and `ResetPasswordResponse.email` (`scylla.accounts.v1`): the email
@@ -272,7 +277,8 @@ The API of the new backend. It replaces the API of the 0.6 server, with no compa
 - **Breaking:** the API of the new backend replaces the API of the 0.6 server. It keeps no
   compatibility, so the check of breaking changes is removed from the repository.
 
-[Unreleased]: https://github.com/scylla-ops/scylla-protos/compare/v0.8.4...HEAD
+[Unreleased]: https://github.com/scylla-ops/scylla-protos/compare/v0.8.5...HEAD
+[0.8.5]: https://github.com/scylla-ops/scylla-protos/compare/v0.8.4...v0.8.5
 [0.8.4]: https://github.com/scylla-ops/scylla-protos/compare/v0.8.3...v0.8.4
 [0.8.3]: https://github.com/scylla-ops/scylla-protos/compare/v0.8.2...v0.8.3
 [0.8.2]: https://github.com/scylla-ops/scylla-protos/compare/v0.8.1...v0.8.2
