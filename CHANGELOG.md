@@ -7,6 +7,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). An 
 
 ## [Unreleased]
 
+### Added
+
+- `VerifyEmailResponse.email` and `ResetPasswordResponse.email` (`scylla.accounts.v1`): the email
+  address that the link went to, so that a web app can fill its sign-in form. A server of an older
+  version leaves the field empty. A link that is not valid gives an error and no address.
+
 ## [0.8.4] - 2026-12-25
 
 No change to the API. This version keeps the tags of the six Scylla repositories aligned.
