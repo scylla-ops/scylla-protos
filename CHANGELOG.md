@@ -7,6 +7,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). An 
 
 ## [Unreleased]
 
+## [0.8.4] - 2026-12-25
+
+No change to the API. This version keeps the tags of the six Scylla repositories aligned.
+
 ## [0.8.3] - 2026-12-25
 
 One new optional field of the API: the origin of a sign-up. A server or a web app of 0.8.2 works
@@ -262,7 +266,8 @@ The API of the new backend. It replaces the API of the 0.6 server, with no compa
 - **Breaking:** the API of the new backend replaces the API of the 0.6 server. It keeps no
   compatibility, so the check of breaking changes is removed from the repository.
 
-[Unreleased]: https://github.com/scylla-ops/scylla-protos/compare/v0.8.3...HEAD
+[Unreleased]: https://github.com/scylla-ops/scylla-protos/compare/v0.8.4...HEAD
+[0.8.4]: https://github.com/scylla-ops/scylla-protos/compare/v0.8.3...v0.8.4
 [0.8.3]: https://github.com/scylla-ops/scylla-protos/compare/v0.8.2...v0.8.3
 [0.8.2]: https://github.com/scylla-ops/scylla-protos/compare/v0.8.1...v0.8.2
 [0.8.1]: https://github.com/scylla-ops/scylla-protos/compare/v0.8.0...v0.8.1
